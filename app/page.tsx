@@ -7,6 +7,7 @@ export default function Home() {
   const [timer, setTimer] = useState(0);
   const [isHolding, setIsHolding] = useState(false);
   const [hasStopped, setHasStopped] = useState(false);
+  const [holdList, setHoldList] = useState<string[]>([]);
 
   function startTimer() {
     setIsHolding(true);
@@ -39,9 +40,7 @@ export default function Home() {
       console.log(`connect_error due to ${err.message}`),
     );
     socket.on("timer", (value) => setTimer(value));
-    socket.on("holdList", (holdList) =>
-      console.log("Current hold list:", holdList),
-    );
+    socket.on("holdList", (holdList) => setHoldList(holdList));
     socket.on("stop", (value) => setHasStopped(value));
 
     socket.connect();
@@ -59,6 +58,11 @@ export default function Home() {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center p-24">
+      {holdList.length > 1 && (
+        <p className="mb-4 text-lg text-green-500">
+          "Take a rest. Someone is helping you..."
+        </p>
+      )}
       {hasStopped && (
         <p className="mb-4 text-lg text-red-500">
           Oh no! The streak ended. Timer stopped at {timer} second(s). Try
@@ -67,7 +71,11 @@ export default function Home() {
       )}
       <p className="mb-4 text-lg">{timer} second(s)...</p>
       <button
-        className="rounded-md bg-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+        className={`rounded-md px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
+          holdList.length > 1
+            ? "bg-yellow-500 hover:bg-yellow-400 focus-visible:outline-yellow-500"
+            : "bg-indigo-600 hover:bg-indigo-500 focus-visible:outline-indigo-600"
+        }`}
         onMouseDown={startTimer}
         onTouchStart={startTimer}
         onContextMenu={(e) => e.preventDefault()}
