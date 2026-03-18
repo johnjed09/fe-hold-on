@@ -57,21 +57,23 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-24">
+    <main className="flex min-h-screen flex-col items-center justify-center p-6 md:p-24">
       {holdList.length > 1 && (
-        <p className="mb-4 text-lg text-green-500">
+        <p className="mb-4 text-center text-2xl text-green-500 md:text-4xl">
           "Take a rest. Someone is helping you..."
         </p>
       )}
       {hasStopped && (
-        <p className="mb-4 text-lg text-red-500">
+        <p className="mb-4 text-center text-2xl text-red-500 md:text-4xl">
           Oh no! The streak ended. Timer stopped at {timer} second(s). Try
           again?
         </p>
       )}
-      <p className="mb-4 text-lg">{timer} second(s)...</p>
+      <p className="mb-4 text-center text-2xl md:text-4xl">
+        {timer} second(s)...
+      </p>
       <button
-        className={`rounded-md px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
+        className={`rounded-md px-6 py-3 text-xl font-semibold text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:px-8 md:py-4 md:text-2xl ${
           holdList.length > 1
             ? "bg-yellow-500 hover:bg-yellow-400 focus-visible:outline-yellow-500"
             : "bg-indigo-600 hover:bg-indigo-500 focus-visible:outline-indigo-600"
